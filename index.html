@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>University of Professional Studies, Accra (UPSA)</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --upsa-blue: #002147;
+            --upsa-gold: #D4AF37;
+            --upsa-dark-blue: #001229;
+            --light-gray: #f4f6f9;
+            --text-dark: #333333;
+            --white: #ffffff;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            color: var(--text-dark);
+            background-color: var(--white);
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            cursor: pointer;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        /* UTILITY BAR */
+        .utility-bar {
+            background-color: var(--upsa-dark-blue);
+            color: var(--white);
+            font-size: 0.85rem;
+            padding: 8px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .utility-links, .utility-actions {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .utility-links a:hover, .utility-actions a:hover {
+            color: var(--upsa-gold);
+        }
+
+        .portal-btn {
+            background-color: var(--upsa-gold);
+            color: var(--upsa-dark-blue);
+            padding: 4px 12px;
+            border-radius: 4px;
+            font-weight: bold;
+            transition: var(--transition);
+        }
+
+        .portal-btn:hover {
+            background-color: #b89628;
+            color: var(--white);
+        }
+
+        /* HEADER */
+        .main-header {
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: var(--white);
+            border-bottom: 3px solid var(--upsa-gold);
+        }
+
+        .brand-logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            cursor: pointer;
+        }
+
+        .logo-icon {
+            width: 50px;
+            height: 50px;
+            background-color: var(--upsa-blue);
+            color: var(--upsa-gold);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.4rem;
+            font-weight: bold;
+            border: 2px solid var(--upsa-gold);
+        }
+
+        .brand-text h1 {
+            color: var(--upsa-blue);
+            font-size: 1.3rem;
+            font-weight: 800;
+            line-height: 1.2;
+        }
+
+        .brand-text p {
+            font-size: 0.8rem;
+            color: #666;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .header-search {
+            display: flex;
+            align-items: center;
+            background-color: var(--light-gray);
+            border-radius: 20px;
+            padding: 5px 15px;
+            border: 1px solid #ccc;
+        }
+
+        .header-search input {
+            border: none;
+            background: transparent;
+            padding: 5px;
+            outline: none;
+            width: 180px;
+        }
+
+        .header-search button {
+            background: none;
+            border: none;
+            color: var(--upsa-blue);
+            cursor: pointer;
+        }
+
+        /* NAVIGATION BAR */
+        .main-nav {
+            background-color: var(--upsa-blue);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 5%;
+        }
+
+        .nav-links {
+            display: flex;
+        }
+
+        .nav-item {
+            position: relative;
+        }
+
+        .nav-link {
+            display: block;
+            padding: 16px 20px;
+            color: var(--white);
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: var(--transition);
+        }
+
+        .nav-link:hover, .nav-item:hover > .nav-link {
+            background-color: var(--upsa-gold);
+            color: var(--upsa-dark-blue);
+        }
+
+        .dropdown {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            width: 240px;
+            background-color: var(--white);
+            box-shadow: 0 8px 15px rgba(0,0,0,0.1);
+            display: none;
+            border-top: 3px solid var(--upsa-gold);
+            z-index: 100;
+        }
+
+        .dropdown a {
+            display: block;
+            padding: 12px 20px;
+            color: var(--text-dark);
+            border-bottom: 1px solid #eee;
+            font-size: 0.9rem;
+            transition: var(--transition);
+        }
+
+        .dropdown a:hover {
+            background-color: var(--light-gray);
+            color: var(--upsa-blue);
+            padding-left: 25px;
+        }
+
+        .nav-item:hover .dropdown {
+            display: block;
+        }
+
+        /* VIEW CONTAINER & VIEWS */
+        .page-view {
+            display: none;
+            animation: fadeIn 0.4s ease-in-out;
+        }
+
+        .page-view.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* HERO & STATS */
+        .hero {
+            background: linear-gradient(rgba(0, 33, 71, 0.85), rgba(0, 33, 71, 0.85)), 
+                        url('https://images.unsplash.com/photo-1541829070764-84a7d30dd3f3?auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            color: var(--white);
+            padding: 90px 5%;
+            text-align: center;
+        }
+
+        .hero h2 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            color: var(--upsa-gold);
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+        }
+
+        .btn {
+            padding: 12px 28px;
+            border-radius: 5px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: var(--transition);
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background-color: var(--upsa-gold);
+            color: var(--upsa-dark-blue);
+        }
+
+        .btn-primary:hover {
+            background-color: #b89628;
+            color: var(--white);
+        }
+
+        .btn-secondary {
+            border: 2px solid var(--white);
+            color: var(--white);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--white);
+            color: var(--upsa-blue);
+        }
+
+        .stats-bar {
+            background-color: var(--upsa-gold);
+            padding: 25px 5%;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 20px;
+            text-align: center;
+            color: var(--upsa-dark-blue);
+        }
+
+        .stat-item h3 { font-size: 2rem; font-weight: 800; }
+        .stat-item p { font-weight: 600; font-size: 0.85rem; text-transform: uppercase; }
+
+        /* CONTENT SECTIONS & INNER PAGES */
+        .section-padding { padding: 50px 5%; }
+        
+        .page-banner {
+            background-color: var(--upsa-blue);
+            color: var(--white);
+            padding: 40px 5%;
+            border-bottom: 4px solid var(--upsa-gold);
+        }
+
+        .page-banner h1 { color: var(--upsa-gold); font-size: 2.2rem; }
+        .breadcrumb { font-size: 0.85rem; margin-top: 5px; color: #ccc; }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .section-title h2 {
+            color: var(--upsa-blue);
+            font-size: 1.8rem;
+            position: relative;
+            display: inline-block;
+            padding-bottom: 8px;
+        }
+
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 50px;
+            height: 3px;
+            background-color: var(--upsa-gold);
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 25px;
+        }
+
+        .card {
+            background-color: var(--white);
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            padding: 25px;
+            transition: var(--transition);
+            border-top: 4px solid var(--upsa-blue);
+        }
+
+        .card:hover { transform: translateY(-5px); box-shadow: 0 8px 20px rgba(0,0,0,0.12); }
+        .card-icon { font-size: 2.2rem; color: var(--upsa-gold); margin-bottom: 12px; }
+        .card-title { color: var(--upsa-blue); margin-bottom: 10px; font-size: 1.2rem; }
+
+        /* FORM STYLES FOR PORTAL & ADMISSIONS */
+        .form-container {
+            max-width: 500px;
+            margin: 0 auto;
+            background: var(--light-gray);
+            padding: 30px;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+        }
+
+        .form-group { margin-bottom: 15px; }
+        .form-group label { display: block; margin-bottom: 5px; font-weight: 600; }
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+
+        /* FOOTER */
+        footer {
+            background-color: var(--upsa-dark-blue);
+            color: var(--white);
+            padding: 50px 5% 20px 5%;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .footer-col h4 {
+            color: var(--upsa-gold);
+            margin-bottom: 15px;
+            font-size: 1rem;
+            border-bottom: 2px solid var(--upsa-gold);
+            display: inline-block;
+            padding-bottom: 4px;
+        }
+
+        .footer-col ul li { margin-bottom: 8px; }
+        .footer-col ul li a { color: #ccc; font-size: 0.85rem; transition: var(--transition); }
+        .footer-col ul li a:hover { color: var(--white); padding-left: 5px; }
+
+        .footer-bottom {
+            text-align: center;
+            border-top: 1px solid #1a3352;
+            padding-top: 15px;
+            font-size: 0.8rem;
+            color: #888;
+        }
+
+        .menu-toggle {
+            display: none;
+            font-size: 1.4rem;
+            color: var(--white);
+            cursor: pointer;
+            padding: 12px 0;
+        }
+
+        /* RESPONSIVE DESIGN (MOBILE & TABLET) */
+        @media (max-width: 900px) {
+            .utility-bar { display: none; }
+            .header-search { display: none; }
+            .menu-toggle { display: block; }
+
+            .nav-container { flex-direction: column; align-items: flex-start; }
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                width: 100%;
+                background-color: var(--upsa-blue);
+            }
+
+            .nav-links.active { display: flex; }
+            .nav-item { width: 100%; }
+            .nav-link { width: 100%; border-bottom: 1px solid rgba(255,255,255,0.1); }
+
+            .dropdown {
+                position: static;
+                width: 100%;
+                box-shadow: none;
+                background-color: var(--upsa-dark-blue);
+            }
+
+            .dropdown a { color: var(--white); padding-left: 30px; }
+            .hero h2 { font-size: 1.8rem; }
+            .hero p { font-size: 0.95rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- UTILITY BAR -->
+    <div class="utility-bar">
+        <div class="utility-links">
+            <a onclick="navigateTo('portal')">Staff Portal</a>
+            <a onclick="navigateTo('campus-life')">Students</a>
+            <a onclick="navigateTo('about')">Alumni</a>
+            <a onclick="navigateTo('academics')">Library</a>
+        </div>
+        <div class="utility-actions">
+            <a onclick="navigateTo('portal')" class="portal-btn"><i class="fa-solid fa-lock"></i> USIS Student Portal</a>
+        </div>
+    </div>
+
+    <!-- MAIN HEADER -->
+    <header class="main-header">
+        <div class="brand-logo" onclick="navigateTo('home')">
+            <div class="logo-icon">UPSA</div>
+            <div class="brand-text">
+                <h1>UNIVERSITY OF PROFESSIONAL STUDIES, ACCRA</h1>
+                <p>Scholarship with Professionalism</p>
+            </div>
+        </div>
+        <div class="header-search">
+            <input type="text" placeholder="Search UPSA...">
+            <button><i class="fa-solid fa-magnifying-glass"></i></button>
+        </div>
+    </header>
+
+    <!-- NAVIGATION BAR -->
+    <nav class="main-nav">
+        <div class="nav-container">
+            <div class="menu-toggle" id="mobile-menu">
+                <i class="fa-solid fa-bars"></i> Menu
+            </div>
+            <ul class="nav-links" id="nav-list">
+                <li class="nav-item"><a class="nav-link" onclick="navigateTo('home')">Home</a></li>
+                <li class="nav-item">
+                    <a class="nav-link" onclick="navigateTo('about')">About UPSA <i class="fa-solid fa-chevron-down"></i></a>
+                    <div class="dropdown">
+                        <a onclick="navigateTo('about')">Governance & Leadership</a>
+                        <a onclick="navigateTo('about')">Vision & Mission</a>
+                    </div>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" onclick="navigateTo('academics')">Academics <i class="fa-solid fa-chevron-down"></i></a>
+                    <div class="dropdown">
+                        <a onclick="navigateTo('academics')">Faculty of Accounting</a>
+                        <a onclick="navigateTo('academics')">UPSA Law School</a>
+                        <a onclick="navigateTo('academics')">IT & Communication</a>
+                    </div>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" onclick="navigateTo('admissions')">Admissions <i class="fa-solid fa-chevron-down"></i></a>
+                    <div class="dropdown">
+                        <a onclick="navigateTo('admissions')">Undergraduate</a>
+                        <a onclick="navigateTo('admissions')">Postgraduate</a>
+                    </div>
+                </li>
+                <li class="nav-item"><a class="nav-link" onclick="navigateTo('research')">Research</a></li>
+                <li class="nav-item"><a class="nav-link" onclick="navigateTo('campus-life')">Campus Life</a></li>
+                <li class="nav-item"><a class="nav-link" onclick="navigateTo('news')">News & Events</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- DYNAMIC PAGES -->
+
+    <!-- PAGE 1: HOME -->
+    <div id="home" class="page-view active">
+        <section class="hero">
+            <h2>Welcome to UPSA</h2>
+            <p>Empowering minds, building professional excellence, and shaping global leaders in business, law, and technology.</p>
+            <div class="hero-buttons">
+                <a class="btn btn-primary" onclick="navigateTo('admissions')">Apply Now</a>
+                <a class="btn btn-secondary" onclick="navigateTo('academics')">Explore Programmes</a>
+            </div>
+        </section>
+
+        <div class="stats-bar">
+            <div class="stat-item"><h3>20,000+</h3><p>Active Students</p></div>
+            <div class="stat-item"><h3>50+</h3><p>Programmes</p></div>
+            <div class="stat-item"><h3>95%</h3><p>Graduate Employability</p></div>
+            <div class="stat-item"><h3>55+</h3><p>Years Excellence</p></div>
+        </div>
+
+        <section class="section-padding">
+            <div class="section-title"><h2>Academic Offerings</h2></div>
+            <div class="cards-grid">
+                <div class="card" onclick="navigateTo('academics')">
+                    <div class="card-icon"><i class="fa-solid fa-calculator"></i></div>
+                    <h3 class="card-title">Accounting & Finance</h3>
+                    <p>World-class professional training in accounting, banking, and financial analysis.</p>
+                </div>
+                <div class="card" onclick="navigateTo('academics')">
+                    <div class="card-icon"><i class="fa-solid fa-laptop-code"></i></div>
+                    <h3 class="card-title">IT & Communication</h3>
+                    <p>Bridging information technology, software systems, and strategic media communication.</p>
+                </div>
+                <div class="card" onclick="navigateTo('academics')">
+                    <div class="card-icon"><i class="fa-solid fa-scale-balanced"></i></div>
+                    <h3 class="card-title">UPSA Law School</h3>
+                    <p>Progressive legal practitioners focused on corporate, commercial, and legal innovation.</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- PAGE 2: ABOUT -->
+    <div id="about" class="page-view">
+        <div class="page-banner">
+            <h1>About UPSA</h1>
+            <div class="breadcrumb">Home / About UPSA</div>
+        </div>
+        <section class="section-padding">
+            <div class="section-title"><h2>Vision & Mission</h2></div>
+            <div class="cards-grid">
+                <div class="card">
+                    <h3 class="card-title">Our Vision</h3>
+                    <p>To be a world-class university delivering academic excellence and professional leadership across Africa and beyond.</p>
+                </div>
+                <div class="card">
+                    <h3 class="card-title">Our Mission</h3>
+                    <p>To provide high-quality education and professional training that fosters innovation, ethics, and career success.</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- PAGE 3: ACADEMICS -->
+    <div id="academics" class="page-view">
+        <div class="page-banner">
+            <h1>Academics & Faculties</h1>
+            <div class="breadcrumb">Home / Academics</div>
+        </div>
+        <section class="section-padding">
+            <div class="cards-grid">
+                <div class="card">
+                    <h3 class="card-title">Faculty of Accounting and Finance</h3>
+                    <p>BSc Accounting, BSc Finance, MSc Auditing, and professional ACCA/CIMA integration.</p>
+                </div>
+                <div class="card">
+                    <h3 class="card-title">Faculty of Management Studies</h3>
+                    <p>BSc Marketing, Business Administration, Business Information Technology, and MBA tracks.</p>
+                </div>
+                <div class="card">
+                    <h3 class="card-title">UPSA Law School</h3>
+                    <p>Bachelor of Laws (LL.B) and LL.M programs tailored for modern statutory and commercial legal fields.</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- PAGE 4: ADMISSIONS -->
+    <div id="admissions" class="page-view">
+        <div class="page-banner">
+            <h1>Admissions Portal</h1>
+            <div class="breadcrumb">Home / Admissions</div>
+        </div>
+        <section class="section-padding">
+            <div class="form-container">
+                <h2 style="margin-bottom: 15px; color: var(--upsa-blue);">Start Application</h2>
+                <form onsubmit="event.preventDefault(); alert('Application Started!');">
+                    <div class="form-group">
+                        <label>Full Name</label>
+                        <input type="text" placeholder="John Doe" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Application Level</label>
+                        <select>
+                            <option>Undergraduate</option>
+                            <option>Postgraduate</option>
+                            <option>Professional Diploma</option>
+                        </select>
+                    </div>
+                    <button class="btn btn-primary" style="width: 100%; border: none;">Submit Application</button>
+                </form>
+            </div>
+        </section>
+    </div>
+
+    <!-- PAGE 5: RESEARCH -->
+    <div id="research" class="page-view">
+        <div class="page-banner">
+            <h1>Research & Innovation</h1>
+            <div class="breadcrumb">Home / Research</div>
+        </div>
+        <section class="section-padding">
+            <div class="section-title"><h2>Centres of Excellence</h2></div>
+            <div class="cards-grid">
+                <div class="card">
+                    <h3 class="card-title">Centre for Peace and Security</h3>
+                    <p>Conducting interdisciplinary research on national security, conflict resolution, and governance.</p>
+                </div>
+                <div class="card">
+                    <h3 class="card-title">UPSA Enterprise and Innovation Hub</h3>
+                    <p>Incubating student entrepreneurship projects, startups, and applied industrial research.</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- PAGE 6: CAMPUS LIFE -->
+    <div id="campus-life" class="page-view">
+        <div class="page-banner">
+            <h1>Campus Life</h1>
+            <div class="breadcrumb">Home / Campus Life</div>
+        </div>
+        <section class="section-padding">
+            <div class="cards-grid">
+                <div class="card">
+                    <h3 class="card-title">Hostel Accommodation</h3>
+                    <p>Modern on-campus and affiliated residential services offering comfortable living spaces.</p>
+                </div>
+                <div class="card">
+                    <h3 class="card-title">Sports & Recreation</h3>
+                    <p>State-of-the-art sports complex featuring football, basketball, and fitness centers.</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- PAGE 7: NEWS -->
+    <div id="news" class="page-view">
+        <div class="page-banner">
+            <h1>News & Events</h1>
+            <div class="breadcrumb">Home / News</div>
+        </div>
+        <section class="section-padding">
+            <div class="cards-grid">
+                <div class="card">
+                    <h3 class="card-title">UPSA Holds Annual Matriculation</h3>
+                    <p>Welcoming over 5,000 fresh undergraduate and postgraduate students into the university community.</p>
+                </div>
+                <div class="card">
+                    <h3 class="card-title">International Conference on Business Management</h3>
+                    <p>Industry leaders gather at UPSA auditorium to deliberate on global financial technology trends.</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- PAGE 8: PORTAL -->
+    <div id="portal" class="page-view">
+        <div class="page-banner">
+            <h1>USIS Student Portal</h1>
+            <div class="breadcrumb">Home / USIS Portal</div>
+        </div>
+        <section class="section-padding">
+            <div class="form-container">
+                <h2 style="margin-bottom: 15px; color: var(--upsa-blue);">Student Login</h2>
+                <form onsubmit="event.preventDefault(); alert('Login successful!');">
+                    <div class="form-group">
+                        <label>Student ID Number</label>
+                        <input type="text" placeholder="10084738" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Password</label>
+                        <input type="password" required>
+                    </div>
+                    <button class="btn btn-primary" style="width: 100%; border: none;">Login to Portal</button>
+                </form>
+            </div>
+        </section>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h4>Contact UPSA</h4>
+                <ul>
+                    <li><i class="fa-solid fa-location-dot"></i> Madina, Accra, Ghana</li>
+                    <li><i class="fa-solid fa-phone"></i> +233 302 500 322</li>
+                    <li><i class="fa-solid fa-envelope"></i> info@upsa.edu.gh</li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Quick Navigation</h4>
+                <ul>
+                    <li><a onclick="navigateTo('home')">Home</a></li>
+                    <li><a onclick="navigateTo('about')">About Us</a></li>
+                    <li><a onclick="navigateTo('academics')">Academics</a></li>
+                    <li><a onclick="navigateTo('admissions')">Admissions</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Portals</h4>
+                <ul>
+                    <li><a onclick="navigateTo('portal')">USIS Student Portal</a></li>
+                    <li><a onclick="navigateTo('portal')">Staff E-Portal</a></li>
+                    <li><a onclick="navigateTo('academics')">Digital Library</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 University of Professional Studies, Accra (UPSA). All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- JS ROUTING & MOBILE TOGGLE SCRIPT -->
+    <script>
+        // SPA Router Function
+        function navigateTo(pageId) {
+            // Hide all pages
+            const pages = document.querySelectorAll('.page-view');
+            pages.forEach(page => page.classList.remove('active'));
+
+            // Show selected page
+            const targetPage = document.getElementById(pageId);
+            if (targetPage) {
+                targetPage.classList.add('active');
+            }
+
+            // Close mobile menu if open
+            document.getElementById('nav-list').classList.remove('active');
+
+            // Scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Mobile Menu Toggle
+        const mobileMenu = document.getElementById('mobile-menu');
+        const navList = document.getElementById('nav-list');
+
+        mobileMenu.addEventListener('click', () => {
+            navList.classList.toggle('active');
+        });
+    </script>
+</body>
+</html>
